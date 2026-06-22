@@ -1,15 +1,14 @@
 #include <Arduino.h>
 #include <Wire.h>
-#include "I2CScanner.h"
+#include "Functions.h"
 #include <Adafruit_GFX.h>
 #include <Adafruit_SSD1306.h>
 
 #define SCREEN_WIDTH 128
 #define SCREEN_HEIGHT 64
-#define MAX_SLAVES 30 
+#define MAX_SLAVES 10
 
-SlaveData dataStore[MAX_SLAVES];
-byte activeSlaves[MAX_SLAVES];
+
 
 const int startPin = 9;
 byte totalChipsFound = 0;
@@ -65,6 +64,7 @@ void setup() {
 
   Serial.print("Enumeration complete. Total chips found: ");
   Serial.println(totalChipsFound);
+  delay(3000);
   I2CScanner();
 }
 
@@ -75,8 +75,11 @@ struct SlaveData {
   bool State;
 };
 
+
+
 // Array to hold data from all slaves
-SlaveData dataStore[10]; 
+SlaveData dataStore[MAX_SLAVES];
+byte activeSlaves[MAX_SLAVES];
 unsigned long lastPoll = 0;
 
 void loop() {
@@ -135,28 +138,7 @@ void loop() {
   lastPoll=millis();
 }
 
-void updateLEDDisplay(float totalV, float totalI, float totalp) {
-  display.clearDisplay();
-  display.setTextSize(1);
-  display.setTextColor(WHITE);
-  
-  display.setCursor(0,0);
-  display.print("Total V: ");
-  display.print(totalV, 2);
-  display.print(" V");
 
-  display.setCursor(0,20);
-  display.print("Total I: ");
-  display.print(totalI, 2);
-  display.print(" A");
-
-  display.setCursor(0,40);
-  display.print("Total P: ");
-  display.print(totalp, 2);
-  display.print(" W");
-
-  display.display();
-}
 
 void sendDataToWebServer(SlaveData* data, int count) {
   // Add your WiFi/HTTP code here

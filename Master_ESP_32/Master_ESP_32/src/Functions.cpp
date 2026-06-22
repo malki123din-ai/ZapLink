@@ -1,8 +1,13 @@
-#include "I2CScanner.h"
+#include "Functions.h"
+
+#define SCREEN_WIDTH 128
+#define SCREEN_HEIGHT 64
 
 const int startPin = 9; 
 byte totalChipsFound = 0;
 byte devices[10];
+
+Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, -1);
 
 
 void I2CScanner() {
@@ -40,6 +45,27 @@ void I2CScanner() {
   }
 }
 
+void updateLEDDisplay(float totalV, float totalI, float totalp) {
+  display.clearDisplay();
+  display.setTextSize(1);
+  display.setTextColor(WHITE);
+  
+  display.setCursor(0,0);
+  display.print("Total V: ");
+  display.print(totalV, 2);
+  display.print(" V");
 
+  display.setCursor(0,20);
+  display.print("Total I: ");
+  display.print(totalI, 2);
+  display.print(" A");
+
+  display.setCursor(0,40);
+  display.print("Total P: ");
+  display.print(totalp, 2);
+  display.print(" W");
+
+  display.display();
+}
 
 
